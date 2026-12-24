@@ -1,15 +1,20 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const SECTIONS = [
   { id: "work", label: "experience" },
   { id: "projects", label: "projects" },
+  { id: "writing", label: "writing" },
   { id: "about", label: "about" },
   { id: "contact", label: "contact" },
 ];
 
 export function Nav() {
+  const pathname = usePathname();
+  const onHome = pathname === "/";
   const [current, setCurrent] = useState("work");
   const [scrolled, setScrolled] = useState(false);
 
@@ -31,7 +36,7 @@ export function Nav() {
       if (el) observer.observe(el);
     }
     return () => observer.disconnect();
-  }, []);
+  }, [onHome]);
 
   useEffect(() => {
     const sentinel = document.getElementById("top-sentinel");
@@ -52,7 +57,7 @@ export function Nav() {
     >
       <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-8">
         <a
-          href="#top"
+          href={onHome ? "#top" : "/"}
           className="group flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium text-ink"
         >
           <span className="text-term">~/</span>
@@ -61,20 +66,26 @@ export function Nav() {
         </a>
 
         <ul className="flex items-center gap-0 sm:gap-2">
-          {SECTIONS.map((s) => (
+          {SECTIONS.map((s) => {
+            const active =
+              s.id === "writing"
+                ? pathname.startsWith("/writing")
+                : onHome && current === s.id;
+            return (
             <li key={s.id}>
-              <a
-                href={`#${s.id}`}
-                aria-current={current === s.id ? "true" : undefined}
-                className={`relative block px-1.5 py-1.5 text-[11px] transition-colors sm:px-3 sm:text-xs ${
-                  current === s.id ? "text-term" : "text-faint hover:text-ink"
+              <Link
+                href={s.id === "writing" ? "/writing" : onHome ? "#" + s.id : "/#" + s.id}
+                aria-current={active ? "true" : undefined}
+                className={`relative block px-1 py-1.5 text-[10.5px] transition-colors sm:px-3 sm:text-xs ${
+                  active ? "text-term" : "text-faint hover:text-ink"
                 }`}
               >
-                <span className="hidden sm:inline">{current === s.id ? "› " : "  "}</span>
+                <span className="hidden sm:inline">{active ? "› " : "  "}</span>
                 {s.label}
-              </a>
+              </Link>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </nav>
     </header>

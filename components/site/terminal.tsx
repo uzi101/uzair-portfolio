@@ -15,7 +15,7 @@ const LINES: Line[] = [
   { text: "", tone: "dim" },
   { text: "$ ls ~/shipped", tone: "cmd" },
   { text: "payments-integration-lib/   devvy-agent-runtime/", tone: "dim" },
-  { text: "edge-inference/             multai/", tone: "dim" },
+  { text: "edge-inference/             io_uring-rfc/", tone: "dim" },
   { text: "", tone: "dim" },
   { text: "$ ./status --availability", tone: "cmd" },
   { text: "● seeking work that excites me", tone: "ok" },

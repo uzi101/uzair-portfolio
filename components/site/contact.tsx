@@ -14,7 +14,7 @@ export function Contact() {
   return (
     <Section
       id="contact"
-      index="04"
+      index="05"
       title="contact"
       kicker="Seeking work that excites me. The 30-minute link is the fastest way in."
     >

@@ -4,7 +4,7 @@ import { TechGrid } from "./tech-grid";
 
 export function About() {
   return (
-    <Section id="about" index="03" title="about">
+    <Section id="about" index="04" title="about">
       <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
         <div className="space-y-5">
           {about.map((p, i) => (

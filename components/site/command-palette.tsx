@@ -13,7 +13,9 @@ type Item = {
 };
 
 const go = (hash: string) => () => {
-  document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const el = document.getElementById(hash);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  else window.location.href = "/#" + hash;
 };
 
 const open = (href: string) => () => window.open(href, "_blank", "noopener,noreferrer");
@@ -27,8 +29,18 @@ export function CommandPalette() {
 
   const items = useMemo<Item[]>(
     () => [
-      { id: "work", label: "Experience", hint: "section", group: "Navigate", run: go("work"), keywords: "jpmorgan icicle paws drb snap job" },
-      { id: "projects", label: "Projects", hint: "section", group: "Navigate", run: go("projects"), keywords: "multai quantlib aether opportunityedu" },
+      { id: "work", label: "Experience", hint: "section", group: "Navigate", run: go("work"), keywords: "jpmorgan icicle paws manykind job" },
+      { id: "projects", label: "Projects", hint: "section", group: "Navigate", run: go("projects"), keywords: "kalshi quantlib io_uring kernel" },
+      {
+        id: "writing",
+        label: "Writing",
+        hint: "page",
+        group: "Navigate",
+        run: () => {
+          window.location.href = "/writing";
+        },
+        keywords: "notes blog io_uring kalshi jetson",
+      },
       { id: "about", label: "About", hint: "section", group: "Navigate", run: go("about"), keywords: "bio gym poker education" },
       { id: "contact", label: "Contact", hint: "section", group: "Navigate", run: go("contact"), keywords: "email phone reach" },
       { id: "github", label: "GitHub", hint: `@${profile.handle}`, group: "Links", run: open(profile.links.github), keywords: "code source repo" },
