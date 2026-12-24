@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { profile } from "@/lib/content";
 import { Section } from "./primitives";
 
@@ -58,14 +59,44 @@ export function Contact() {
   );
 }
 
+const FOOTER_LINKS = [
+  { label: "email", value: profile.email, href: `mailto:${profile.email}` },
+  { label: "phone", value: profile.phone, href: `tel:${profile.phone.replace(/\D/g, "")}` },
+  { label: "calendly", value: "30 min chat", href: profile.links.calendly, external: true },
+  { label: "linkedin", value: "uzair-beg", href: profile.links.linkedin, external: true },
+  { label: "github", value: `@${profile.handle}`, href: profile.links.github, external: true },
+];
+
 export function Footer() {
   return (
     <footer className="relative z-10 border-t border-line">
-      <div className="mx-auto flex max-w-5xl flex-col gap-3 px-5 py-8 text-[11px] text-faint sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p>© {new Date().getFullYear()} Uzair Beg — built with Next.js, typed by hand.</p>
-        <p className="text-term/60">
-          {'{ "status": "open_to_work", "response_time": "< 24h" }'}
-        </p>
+      <div className="mx-auto max-w-5xl px-5 py-8 text-[11px] text-faint sm:px-8">
+        <nav aria-label="Contact" className="mb-5 flex flex-wrap gap-x-6 gap-y-2">
+          {FOOTER_LINKS.map((l) => (
+            <a
+              key={l.label}
+              href={l.href}
+              {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="group inline-flex items-baseline gap-1.5 transition-colors hover:text-term"
+            >
+              <span className="text-term/70">$</span>
+              <span className="text-faint">{l.label}</span>
+              <span className="text-muted transition-colors group-hover:text-term">{l.value}</span>
+            </a>
+          ))}
+          <Link
+            href="/#contact"
+            className="inline-flex items-baseline gap-1.5 transition-colors hover:text-term"
+          >
+            <span className="text-term/70">›</span> contact
+          </Link>
+        </nav>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Uzair Beg — built with Next.js, typed by hand.</p>
+          <p className="text-term/60">
+            {'{ "status": "open_to_work", "response_time": "< 24h" }'}
+          </p>
+        </div>
       </div>
     </footer>
   );

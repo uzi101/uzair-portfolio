@@ -56,14 +56,14 @@ export function Nav() {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-8">
-        <a
-          href={onHome ? "#top" : "/"}
+        <Link
+          href="/"
           className="group flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium text-ink"
         >
           <span className="text-term">~/</span>
           <span>uzair-beg</span>
           <span className="h-4 w-[7px] animate-caret bg-term" aria-hidden />
-        </a>
+        </Link>
 
         <ul className="flex items-center gap-0 sm:gap-2">
           {SECTIONS.map((s) => {
@@ -74,7 +74,7 @@ export function Nav() {
             return (
             <li key={s.id}>
               <Link
-                href={s.id === "writing" ? "/writing" : onHome ? "#" + s.id : "/#" + s.id}
+                href={s.id === "writing" ? "/writing" : "/#" + s.id}
                 aria-current={active ? "true" : undefined}
                 className={`relative block px-1 py-1.5 text-[10.5px] transition-colors sm:px-3 sm:text-xs ${
                   active ? "text-term" : "text-faint hover:text-ink"

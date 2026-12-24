@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Geist } from "next/font/google";
 import { profile } from "@/lib/content";
+import Link from "next/link";
 import "./globals.css";
 
 const mono = JetBrains_Mono({
@@ -86,12 +87,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <a
-          href="#work"
+        <Link
+          href="/#work"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:border focus:border-term focus:bg-bg focus:px-4 focus:py-2 focus:text-sm focus:text-term"
         >
           Skip to content
-        </a>
+        </Link>
         {children}
       </body>
     </html>

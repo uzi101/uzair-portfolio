@@ -38,12 +38,20 @@ export default async function NotePage({ params }: { params: Promise<Params> }) 
     <>
       <Nav />
       <main className="relative z-10 mx-auto max-w-3xl px-5 pb-24 pt-32 sm:px-8 sm:pt-40">
-        <Link
-          href="/writing"
-          className="inline-flex items-center gap-1.5 text-[12px] text-faint transition-colors hover:text-term"
-        >
-          <span aria-hidden>←</span> cd ~/writing
-        </Link>
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-faint">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-term"
+          >
+            <span aria-hidden>←</span> back to home
+          </Link>
+          <Link
+            href="/writing"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-term"
+          >
+            <span aria-hidden>←</span> all writing
+          </Link>
+        </nav>
 
         <article className="panel mt-6 overflow-hidden rounded-lg border border-line bg-raised/40">
           <div className="h-px bg-gradient-to-r from-term/60 via-term/20 to-transparent" />
