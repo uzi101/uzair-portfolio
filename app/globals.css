@@ -11,7 +11,7 @@
   /* Ink */
   --color-ink: #e3e7e4;
   --color-muted: #8b939b;
-  --color-faint: #576069;
+  --color-faint: #6b7480;
 
   /* Phosphor */
   --color-term: #5ef2a0;
@@ -131,6 +131,18 @@
 
   .num {
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Hairline that trails a section heading out to the content edge. */
+  .rule {
+    height: 1px;
+    background: linear-gradient(to right, var(--color-line-strong), transparent);
+  }
+
+  /* Shared card surface: a 1px inner top highlight gives panels a crisp edge
+     without any glow. */
+  .panel {
+    box-shadow: inset 0 1px 0 #ffffff08;
   }
 
   /* Faint scanline wash for terminal chrome. */

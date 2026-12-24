@@ -48,7 +48,7 @@ export function Projects() {
 
 function Featured({ project: p }: { project: Project }) {
   return (
-    <article className="group overflow-hidden rounded-lg border border-line bg-raised/40 transition-colors hover:border-term/25">
+    <article className="panel group overflow-hidden rounded-lg border border-line bg-raised/40 transition-colors duration-200 hover:border-line-strong">
       <div className="h-px bg-gradient-to-r from-term/60 via-term/20 to-transparent" />
       <div className="p-5 sm:p-8">
         <Header project={p} size="lg" />
@@ -73,8 +73,8 @@ function Featured({ project: p }: { project: Project }) {
 
 function Card({ project: p }: { project: Project }) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-lg border border-line bg-raised/40 transition-all duration-200 hover:-translate-y-0.5 hover:border-term/25">
-      <div className="h-px bg-line transition-colors group-hover:bg-term/40" />
+    <article className="panel group flex flex-col overflow-hidden rounded-lg border border-line bg-raised/40 transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:bg-raised/70">
+      <div className="h-px bg-line transition-colors duration-200 group-hover:bg-term/40" />
       <div className="flex flex-1 flex-col p-5">
         <Header project={p} size="sm" />
         <p className="prose-sans mt-3.5 flex-1 text-[13px] leading-relaxed text-muted">{p.blurb}</p>

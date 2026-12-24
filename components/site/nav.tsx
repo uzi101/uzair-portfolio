@@ -53,20 +53,20 @@ export function Nav() {
       <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-8">
         <a
           href="#top"
-          className="group flex items-center gap-2 text-sm font-medium text-ink"
+          className="group flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium text-ink"
         >
           <span className="text-term">~/</span>
           <span>uzair-beg</span>
           <span className="h-4 w-[7px] animate-caret bg-term" aria-hidden />
         </a>
 
-        <ul className="flex items-center gap-1 sm:gap-2">
+        <ul className="flex items-center gap-0 sm:gap-2">
           {SECTIONS.map((s) => (
             <li key={s.id}>
               <a
                 href={`#${s.id}`}
                 aria-current={current === s.id ? "true" : undefined}
-                className={`relative block px-2 py-1.5 text-xs transition-colors sm:px-3 ${
+                className={`relative block px-1.5 py-1.5 text-[11px] transition-colors sm:px-3 sm:text-xs ${
                   current === s.id ? "text-term" : "text-faint hover:text-ink"
                 }`}
               >

@@ -19,7 +19,7 @@ export const profile = {
   location: "SF",
   status: "Seeking work that excites me",
   tagline:
-    "I build the stuff that has to be fast and can't fall over. Payments at JPMorgan, edge inference at an NSF lab, agent infrastructure at MultAI, and lately the Linux kernel.",
+    "I build the stuff that has to be fast and can't fall over. GPU inference infrastructure, payments and agent systems at JPMorgan, edge inference at an NSF lab, and Linux kernel work on io_uring.",
   email: "uzairbeg11@gmail.com",
   phone: "440-412-6300",
   links: {
@@ -30,7 +30,7 @@ export const profile = {
 } as const;
 
 export const stats = [
-  { value: "50+", label: "engineers on Devvy daily", note: "internal, JPMC" },
+  { value: "200+", label: "engineers on Devvy", note: "in pilot, JPMC" },
   { value: "~93%", label: "less migration effort", note: "Chase payment teams" },
   { value: "20+", label: "clinics running Paws AI", note: "founding engineer" },
 ] as const;
@@ -53,6 +53,18 @@ export type Experience = {
 
 export const experience: Experience[] = [
   {
+    company: "ManyKind AI",
+    role: "Software Engineering Intern",
+    period: "Sep – Nov 2026",
+    location: "San Francisco, CA",
+    logo: { mark: "MK", tint: "#A78BFA" },
+    summary: "GPU inference infrastructure.",
+    bullets: [
+      "**NVIDIA Triton** model caching, **Kubernetes** GPU node isolation, and usage and cost telemetry.",
+    ],
+    stack: ["NVIDIA Triton", "Kubernetes", "GPU Inference"],
+  },
+  {
     company: "JPMorgan Chase & Co.",
     role: "Software Engineering Intern",
     period: "Jun – Aug 2026",
@@ -66,27 +78,27 @@ export const experience: Experience[] = [
     bullets: [
       "Built **Loan Navigator** end to end — a **React** and **Spring Boot** platform with SSO and automated CI/CD on **AWS** that tells branch relationship managers which loan product a small business qualifies for, shipped to a Midwest pilot.",
       "Drove development across a 2–3 engineer project and ran live feedback sessions with product managers, managing directors, and the relationship managers using it.",
-      "Built **Devvy**, an autonomous multi-agent coding assistant that won the firm's internal hackathon, then reached **50+ engineers** in daily internal use and cut development time per task by a reported **~20%**.",
+      "Built **Devvy**, an autonomous multi-agent coding assistant that won the firm's internal hackathon, then reached daily use by **200+ engineers** in pilot and cut development time per task by a reported **~20%**.",
       "Owned Devvy's **Model Context Protocol** integration layer across Jira, Bitbucket, and Outlook, a **three-tier cross-session memory** system with keyword-scoped retrieval, and a checkpointed goal/acceptance-criteria state machine sustaining single runs past **10+ hours** across model rate limits.",
     ],
     stack: ["React", "Spring Boot", "AWS", "TypeScript", "Node.js", "MCP"],
   },
   {
-    company: "ICICLE — NSF AI Institute",
+    company: "Ohio State University, ICICLE (NSF AI Institute)",
     role: "Undergraduate Researcher",
     period: "Jan – May 2026",
-    location: "Ohio State",
+    location: "Columbus, OH",
     logo: { mark: "OSU", tint: "#D64545" },
-    summary: "HARVEST, the lab's digital agriculture vision framework — real-time weed detection for ground vehicles.",
+    summary: "Edge vision inference on an NVIDIA Jetson AGX Orin.",
     call: {
-      headline: "The budget was derived, not met",
-      body: "15–20 mph is the tractor speed I engineered against. The field deployment was still ahead of us when I left. My work was hitting the budget on-device.",
+      headline: "The slowdown was image loading, not the model",
+      body: "Profiling ResNet50 showed preprocessing took up to 64% of run time, and JPEG decoding up to 87% of preprocessing.",
     },
     bullets: [
-      "Optimized the **HARVEST** weed-detection inference pipeline with **TensorRT** and reduced-precision quantization, targeting real-time throughput on an **NVIDIA Jetson Orin Nano Super** inside a 25 W power envelope.",
-      "Benchmarked GPU and multi-threaded **C/C++** workloads across the compute continuum from **A100** and **V100** cluster hardware down to the edge device, profiling throughput, tail latency, and synchronization overhead.",
+      "Traced slow vision inference on an **NVIDIA Jetson AGX Orin** to image loading by profiling **ResNet50**.",
+      "Raised **ResNet50** throughput **30%** (383 to 498 images/s) at 2560×1440 over the best CPU-decoding design by running 3 **INT8 TensorRT** pipelines in parallel on the GPU and splitting JPEG decoding between the CPU and **NVJPEG** hardware.",
     ],
-    stack: ["C++", "CUDA", "TensorRT", "PyTorch", "ONNX", "Jetson"],
+    stack: ["C++", "CUDA", "TensorRT", "NVJPEG", "Jetson AGX Orin"],
   },
   {
     company: "JPMorgan Chase & Co.",
@@ -97,12 +109,12 @@ export const experience: Experience[] = [
     summary: "Core Payments Infrastructure. Every Chase payment routes through it — Zelle, wires, all of it.",
     call: {
       headline: "Deleted the service I proposed",
-      body: "I pitched a connector microservice and prototyped it on EC2. Benchmarked it: HTTP serialization was pure overhead. gRPC was faster, still not free. The layer only did stateless validation — so a network hop bought nothing and added a failure domain to a path that had to hold 99.99%. I made it a library instead.",
+      body: "I pitched a connector microservice and prototyped it on EC2. Benchmarked it: HTTP serialization was pure overhead. gRPC was faster, still not free. The layer only did stateless validation — so a network hop bought nothing and added a failure domain to a path that had to hold 99.9%. I made it a library instead.",
     },
     bullets: [
       "Architected a distributed middleware abstraction decoupling legacy **Core Payment Systems** from the new **Payment Instruction Manager**, shipped as a shared **Java** library that teams link directly into their codebase — handling validation, request transformation, and PIM compatibility in-process across dozens of dependent services, cutting cross-team migration effort **~93%**.",
       "Prototyped and benchmarked the alternatives first: a **Spring Boot** connector microservice on **AWS EC2**, then **gRPC** over **HTTP/2** with **Protobuf** serialization, measured against a mock Create Transaction path and rejected on serialization and network overhead.",
-      "Held **sub-100ms** latency and **99.99%** availability targets across **Zelle** and wire transfer flows, with invalid requests failing fast before ever reaching the core system.",
+      "Held **sub-100ms** latency and **99.9%** availability targets across **Zelle** and wire transfer flows, with invalid requests failing fast before ever reaching the core system.",
       "Became the standard integration path for payment teams onboarding to PIM, and removed per-team infrastructure cost entirely.",
     ],
     stack: ["Java", "Spring Boot", "gRPC", "Protobuf", "AWS"],
@@ -192,6 +204,17 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    name: "Kalshi Market Maker",
+    category: "Systems & Open Source",
+    kind: "C++, Linux",
+    period: "Nov 2026 – Present",
+    blurb:
+      "Market-making engine built from raw sockets up: an epoll event loop, OpenSSL TLS, RFC 6455 WebSockets, and a hand-written SBE decoder checked against JSON. Split into venue adapters, swappable strategies, and shared risk, with a hot path designed around no locks, allocation, or disk I/O and a microsecond-level p99 target.",
+    detail: [],
+    stack: ["C++", "Linux", "epoll", "OpenSSL", "WebSockets", "SBE"],
+    status: { label: "In progress", tone: "live" },
+  },
+  {
     name: "QuantLib",
     category: "Systems & Open Source",
     kind: "Open Source Contributor",
@@ -207,13 +230,13 @@ export const projects: Project[] = [
     name: "Linux io_uring",
     category: "Systems & Open Source",
     kind: "Kernel Contributor",
-    period: "Aug 2026 – Present",
+    period: "Aug – Oct 2026",
     blurb:
-      "Chasing a fixed-file installation regression in io_uring's MSG_RING SEND_FD path, alongside the reporter who has the bare-metal rig. Reading the install path turned up why: the allocation cache is only ever populated on free, and a first fill into a sparse table frees nothing — so every install in a first fill is a guaranteed miss by construction. Preparing a two-patch series: a dedicated kmem_cache for resource nodes, then bulk refill on miss.",
+      "Three-patch series posted as a public RFC: a dedicated io_rsrc_node slab cache, bulk refill on allocation miss, and a sized prefill when a file table is registered empty. It started from a fixed-file install regression, where a first fill of a sparse table always misses the node cache.",
     detail: [],
-    stack: ["C", "Linux Kernel", "perf", "ftrace"],
-    href: "https://lore.kernel.org/io-uring/CANGjgdmt0FQ=offsdfn+wEaDxbOFoAa6bi92X_vEo4S6aCZ56A@mail.gmail.com/",
-    status: { label: "Patch in progress", tone: "amber" },
+    stack: ["C", "Linux Kernel", "io_uring"],
+    href: "https://lore.kernel.org/io-uring/20260914092049.130079-1-uzairbeg11@gmail.com/T/",
+    status: { label: "RFC on lore", tone: "live" },
   },
   {
     name: "AlphaSevn",
@@ -263,20 +286,25 @@ export const projects: Project[] = [
 
 export const education = [
   {
-    school: "Ohio State University",
-    degree: "B.S. Computer Science & Engineering",
-    period: "Expected Dec 2026",
+    school: "Georgia Institute of Technology",
+    degree: "M.S. in Computer Science",
+    period: "Expected Dec 2028",
+  },
+  {
+    school: "The Ohio State University",
+    degree: "B.S. in Computer Science and Engineering",
+    period: "Dec 2026",
   },
 ];
 
 export const now = [
-  "Building MultAI",
-  "Patching io_uring in the Linux kernel",
-  "Finishing my B.S. at Ohio State",
+  "Building a C++ market-making engine for Kalshi",
+  "B.S. CS at Ohio State, Dec 2026",
+  "Incoming M.S. CS at Georgia Tech",
 ];
 
 export const about = [
-  "I'm finishing CS at Ohio State in December. Most of what I've built sits under the product — a payments path that couldn't take another failure domain, an inference pipeline with 8 GB to work with, an agent runtime that has to check its own work.",
+  "B.S. in Computer Science and Engineering at Ohio State, incoming M.S. in Computer Science at Georgia Tech. Most of what I've built sits under the product — a payments path that couldn't take another failure domain, an inference pipeline with 8 GB to work with, an agent runtime that has to check its own work.",
   "I like problems where the honest answer is a tradeoff. The best thing I shipped at JPMorgan was a service I talked myself out of building.",
   "Outside that: lifting, soccer, and unreasonable hours of poker \u2660 (net negative, thanks for asking).",
 ];

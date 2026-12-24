@@ -43,7 +43,7 @@ export function Hero() {
             </a>
             <a
               href={`mailto:${profile.email}`}
-              className="rounded-md border border-line-strong px-5 py-2.5 text-[13px] text-ink transition-colors hover:border-term/50 hover:text-term"
+              className="rounded-md border border-line-strong bg-raised/40 px-5 py-2.5 text-[13px] text-ink transition-colors duration-200 hover:border-term/40 hover:bg-raised hover:text-term"
             >
               Email
             </a>
@@ -51,7 +51,7 @@ export function Hero() {
               href={profile.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-md border border-line-strong px-5 py-2.5 text-[13px] text-ink transition-colors hover:border-term/50 hover:text-term"
+              className="rounded-md border border-line-strong bg-raised/40 px-5 py-2.5 text-[13px] text-ink transition-colors duration-200 hover:border-term/40 hover:bg-raised hover:text-term"
             >
               GitHub
             </a>
@@ -61,7 +61,7 @@ export function Hero() {
         <Terminal />
       </div>
 
-      <dl className="mx-auto mt-16 grid max-w-5xl grid-cols-1 gap-px overflow-hidden rounded-lg border border-line bg-line sm:mt-20 sm:grid-cols-3">
+      <dl className="panel mx-auto mt-16 grid max-w-5xl grid-cols-1 gap-px overflow-hidden rounded-lg border border-line bg-line sm:mt-20 sm:grid-cols-3">
         {stats.map((s) => (
           <div key={s.label} className="bg-bg px-5 py-6">
             <dt className="num text-3xl font-semibold tracking-tight text-term sm:text-4xl">
