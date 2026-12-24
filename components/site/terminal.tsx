@@ -9,13 +9,13 @@ const LINES: Line[] = [
   { text: "uzair beg — systems & applied ai engineer", tone: "out" },
   { text: "", tone: "dim" },
   { text: "$ cat now.txt", tone: "cmd" },
-  { text: "building multai — agent networks for teams", tone: "out" },
-  { text: "patching io_uring in the linux kernel", tone: "out" },
-  { text: "b.s. cse @ ohio state, dec 2026", tone: "out" },
+  { text: "building a c++ market maker for kalshi", tone: "out" },
+  { text: "b.s. cs @ ohio state, dec 2026", tone: "out" },
+  { text: "incoming m.s. cs @ georgia tech", tone: "out" },
   { text: "", tone: "dim" },
   { text: "$ ls ~/shipped", tone: "cmd" },
   { text: "payments-integration-lib/   devvy-agent-runtime/", tone: "dim" },
-  { text: "harvest-inference/          multai/", tone: "dim" },
+  { text: "edge-inference/             multai/", tone: "dim" },
   { text: "", tone: "dim" },
   { text: "$ ./status --availability", tone: "cmd" },
   { text: "● seeking work that excites me", tone: "ok" },
@@ -114,7 +114,7 @@ export function Terminal() {
   }
 
   return (
-    <div className="scanlines overflow-hidden rounded-lg border border-line-strong bg-raised shadow-2xl shadow-black/50">
+    <div className="panel scanlines overflow-hidden rounded-lg border border-line-strong bg-raised shadow-2xl shadow-black/50">
       <div className="flex items-center gap-3 border-b border-line bg-elevated px-4 py-2.5">
         <div className="flex gap-1.5" aria-hidden>
           <span className="size-2.5 rounded-full bg-[#ff5f57]" />

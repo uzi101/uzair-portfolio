@@ -23,7 +23,7 @@ export function Section({
               <span className="text-term">/</span>
               {title}
             </h2>
-            <div className="rule mt-1 hidden flex-1 sm:block" />
+            <div className="rule mt-1 flex-1" />
           </div>
           {kicker && <p className="mt-2 pl-9 text-sm text-faint">{kicker}</p>}
         </div>
@@ -35,7 +35,7 @@ export function Section({
 
 export function Chip({ children }: { children: ReactNode }) {
   return (
-    <span className="rounded border border-line-strong bg-elevated/60 px-2 py-1 text-[11px] text-muted transition-colors group-hover:border-term/25 group-hover:text-ink">
+    <span className="rounded border border-line-strong/80 bg-elevated/60 px-2 py-[3px] text-[11px] leading-4 text-muted transition-colors duration-200 group-hover:border-term/25 group-hover:text-ink">
       {children}
     </span>
   );

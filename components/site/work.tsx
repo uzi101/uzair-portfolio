@@ -28,7 +28,7 @@ export function Work() {
                       : "pl-8 md:col-start-2 md:row-start-1 md:pl-0"
                   }
                 >
-                  <div className="group rounded-lg border border-line bg-raised/40 p-5 transition-colors hover:border-term/25 sm:p-6">
+                  <div className="panel group rounded-lg border border-line bg-raised/40 p-5 transition-colors duration-200 hover:border-line-strong hover:bg-raised/70 sm:p-6">
                     <h3 className="text-lg font-semibold tracking-tight text-ink">{exp.role}</h3>
 
                     <div className="mt-3 flex flex-wrap items-center gap-2.5">

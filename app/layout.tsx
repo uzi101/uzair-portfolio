@@ -16,7 +16,7 @@ const sans = Geist({
 });
 
 const description =
-  "Systems and applied AI engineer. Payments infrastructure at JPMorgan Chase, edge inference at the NSF ICICLE AI Institute, agent infrastructure at MultAI, and Linux kernel work on io_uring. Three-time founder. CS @ Ohio State. Open to new software engineering roles.";
+  "Systems and applied AI engineer. GPU inference infrastructure, payments and agent systems at JPMorgan Chase, edge inference at the NSF ICICLE AI Institute, and a Linux kernel RFC on io_uring. B.S. CS at Ohio State, incoming M.S. CS at Georgia Tech.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.uzairbeg.com"),
@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     "payments infrastructure",
     "AI agents",
     "Ohio State",
+    "Georgia Tech",
   ],
   authors: [{ name: profile.name, url: profile.links.github }],
   creator: profile.name,
@@ -70,7 +71,10 @@ const personJsonLd = {
   url: "https://www.uzairbeg.com",
   email: `mailto:${profile.email}`,
   address: { "@type": "PostalAddress", addressLocality: "San Francisco", addressRegion: "CA" },
-  alumniOf: [{ "@type": "CollegeOrUniversity", name: "Ohio State University" }],
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "Georgia Institute of Technology" },
+    { "@type": "CollegeOrUniversity", name: "Ohio State University" },
+  ],
   sameAs: [profile.links.github, profile.links.linkedin],
 };
 
