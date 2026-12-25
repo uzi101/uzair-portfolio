@@ -8,7 +8,7 @@ import { NoteList } from "@/components/site/note-list";
 export const metadata: Metadata = {
   title: "Writing",
   description:
-    "Short engineering notes by Uzair Beg on Linux io_uring, a C++ market-making hot path, and JPEG decoding on a Jetson AGX Orin.",
+    "Short engineering notes by Uzair Beg on Linux io_uring and JPEG decoding on a Jetson AGX Orin.",
 };
 
 export default function WritingIndex() {

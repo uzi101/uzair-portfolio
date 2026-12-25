@@ -84,63 +84,6 @@ export const writing: Note[] = [
     ],
   },
   {
-    slug: "kalshi-market-maker-hot-path",
-    title: "Designing a lock-free C++ hot path from raw sockets up",
-    period: "Nov 2026 – Present",
-    tags: ["C++", "Linux", "low latency"],
-    summary:
-      "Venue adapters, swappable strategies, and shared risk, with a hot path built around no locks, allocation, or disk I/O.",
-    project: "Kalshi Market Maker",
-    body: [
-      {
-        type: "p",
-        text: "I am building a market-making engine for Kalshi in C++ on Linux, from raw sockets up. Starting that low means the pieces most engines get from a library are mine to write and mine to account for: an `epoll` event loop, OpenSSL TLS, RFC 6455 WebSockets, and a hand-written SBE decoder.",
-      },
-      {
-        type: "p",
-        text: "The SBE decoder is the part I trust least until it is checked, so it is checked against JSON. If the binary parse disagrees with the JSON view of the same message, that is a bug I can see, rather than a silent mismatch.",
-      },
-      { type: "h", text: "three parts" },
-      {
-        type: "p",
-        text: "The engine is split into venue adapters, swappable strategies, and shared risk.",
-      },
-      {
-        type: "ul",
-        items: [
-          "**Venue adapters** own the wire: the sockets, TLS, WebSocket framing, and decoding for a venue.",
-          "**Swappable strategies** decide what to quote. Because the strategy is separate, changing it does not mean rewriting the connection underneath it.",
-          "**Shared risk** sits apart from any one strategy, so a strategy change does not get its own copy of the limits.",
-        ],
-      },
-      {
-        type: "p",
-        text: "The split is what lets each piece be reasoned about on its own. The adapter can be checked against the protocol, the strategy can be swapped, and risk stays in one place.",
-      },
-      { type: "h", text: "what stays off the hot path" },
-      {
-        type: "p",
-        text: "The latency target is microsecond-level p99. That is a target, not a measured result, and I am not reporting a latency number here. The hot path is designed around no locks, no allocation, and no disk I/O.",
-      },
-      {
-        type: "ul",
-        items: [
-          "**Fixed-point prices.** Prices are fixed-point.",
-          "**A lock-free SPSC queue to a background recorder.** Records leave the hot path through a lock-free single-producer, single-consumer queue to a background recorder, so the hot path does not do the disk I/O itself.",
-          "**Per-stage timestamps.** Each stage is timestamped, so time can be attributed to a stage instead of guessed from the total.",
-        ],
-      },
-      {
-        type: "p",
-        text: "No locks means the hot path does not wait on another thread to finish with shared state. No allocation means it does not stop for the heap. No disk I/O means it does not stop for storage. Each of those is a source of tail latency, which is why the p99 target is what the design is organized around.",
-      },
-      {
-        type: "p",
-        text: "The engine is still in progress. The split into adapters, strategies, and shared risk, and keeping locks, allocation, and disk I/O off the hot path, is how it is set up to be measured against that microsecond-level p99 target.",
-      },
-    ],
-  },
-  {
     slug: "jetson-orin-vision-bottleneck",
     title: "When slow GPU inference is actually JPEG decoding",
     period: "Jan – May 2026",

@@ -39,7 +39,7 @@ export function CommandPalette() {
         run: () => {
           window.location.href = "/writing";
         },
-        keywords: "notes blog io_uring kalshi jetson",
+        keywords: "notes blog io_uring jetson",
       },
       { id: "about", label: "About", hint: "section", group: "Navigate", run: go("about"), keywords: "bio gym poker education" },
       { id: "contact", label: "Contact", hint: "section", group: "Navigate", run: go("contact"), keywords: "email phone reach" },
