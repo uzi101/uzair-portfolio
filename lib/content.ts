@@ -164,7 +164,7 @@ export const projects: Project[] = [
       "Three-patch series posted as a public RFC: a dedicated io_rsrc_node slab cache, bulk refill on allocation miss, and a sized prefill when a file table is registered empty. It started from an 11.6% fixed-file install regression, where a first fill of a sparse table always misses the 128-entry node cache.",
     stack: ["C", "Linux Kernel", "io_uring"],
     href: "https://lore.kernel.org/io-uring/20260914092049.130079-1-uzairbeg11@gmail.com/T/",
-    status: { label: "RFC on lore", tone: "live" },
+    status: { label: "RFC · not merged", tone: "live" },
   },
   {
     name: "QuantLib",
