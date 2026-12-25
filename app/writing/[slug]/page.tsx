@@ -74,20 +74,15 @@ export default async function NotePage({ params }: { params: Promise<Params> }) 
             <div className="mt-8">
               <NoteBody blocks={note.body} />
             </div>
-            {(note.link || note.links) && (
-              <div className="mt-10 flex flex-wrap gap-3">
-                {[...(note.link ? [note.link] : []), ...(note.links ?? [])].map((l) => (
-                  <a
-                    key={l.href}
-                    href={l.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-md border border-term/30 bg-term/10 px-3 py-2 text-[12.5px] text-term transition-colors hover:bg-term/15"
-                  >
-                    {l.label} <span aria-hidden>↗</span>
-                  </a>
-                ))}
-              </div>
+            {note.link && (
+              <a
+                href={note.link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-10 inline-flex items-center gap-1.5 rounded-md border border-term/30 bg-term/10 px-3 py-2 text-[12.5px] text-term transition-colors hover:bg-term/15"
+              >
+                {note.link.label} <span aria-hidden>↗</span>
+              </a>
             )}
           </div>
         </article>
