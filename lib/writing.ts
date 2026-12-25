@@ -93,7 +93,7 @@ export const writing: Note[] = [
     body: [
       {
         type: "p",
-        text: "At Ohio State's ICICLE NSF AI Institute, I profiled ResNet50 on an NVIDIA Jetson AGX Orin. The vision inference was slow, and slow inference makes the model look like the obvious suspect. If the GPU is the thing running the network, the network is where you look first.",
+        text: "As an undergraduate researcher in Ohio State's ICICLE NSF AI Institute lab, my work focused on profiling and optimizing ResNet50 edge inference on an NVIDIA Jetson AGX Orin. The vision inference was slow, and slow inference makes the model look like the obvious suspect. If the GPU is the thing running the network, the network is where you look first.",
       },
       {
         type: "p",
@@ -140,6 +140,10 @@ export const writing: Note[] = [
       {
         type: "p",
         text: "If vision inference is slow, profile the stages before tuning the model. On this Orin setup, the bottleneck was image loading, and inside that, JPEG decoding. Once that was clear, the fix was about feeding the GPU, not about changing the network.",
+      },
+      {
+        type: "p",
+        text: "This note describes my own undergraduate research contribution in the ICICLE NSF AI Institute lab at Ohio State. The wider lab effort belongs to ICICLE and its researchers.",
       },
     ],
   },

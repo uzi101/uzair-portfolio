@@ -140,6 +140,8 @@ export type Project = {
   blurb: string;
   stack: string[];
   href?: string;
+  /** Internal page with a private teaser instead of public details. */
+  teaser?: string;
   status?: { label: string; tone: "live" | "amber" | "muted" };
 };
 
@@ -149,9 +151,10 @@ export const projects: Project[] = [
     kind: "C++, Linux",
     period: "Nov 2026 – Present",
     blurb:
-      "Market-making engine built from raw sockets up: an epoll event loop, OpenSSL TLS, RFC 6455 WebSockets, and a hand-written SBE decoder checked against JSON. Split into venue adapters, swappable strategies, and shared risk, with a hot path designed around no locks, allocation, or disk I/O and a microsecond-level p99 target.",
-    stack: ["C++", "Linux", "epoll", "OpenSSL", "WebSockets", "SBE"],
-    status: { label: "In progress", tone: "live" },
+      "Low-latency C++ market-making engine on Linux. Architecture, latency design, and strategy are kept private. Click to reach out for specifics.",
+    stack: ["C++", "Linux"],
+    status: { label: "Private", tone: "muted" },
+    teaser: "/writing/kalshi-market-maker",
   },
   {
     name: "Linux io_uring",

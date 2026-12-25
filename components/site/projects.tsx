@@ -29,7 +29,14 @@ export function Projects() {
 function Card({ project: p }: { project: Project }) {
   const note = writing.find((w) => w.project === p.name);
   return (
-    <article className="panel group flex flex-col overflow-hidden rounded-lg border border-line bg-raised/40 transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:bg-raised/70">
+    <article className="panel group relative flex flex-col overflow-hidden rounded-lg border border-line bg-raised/40 transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:bg-raised/70">
+      {p.teaser && (
+        <Link
+          href={p.teaser}
+          aria-label={p.name + ": private, contact for specifics"}
+          className="absolute inset-0 z-10"
+        />
+      )}
       <div className="h-px bg-line transition-colors duration-200 group-hover:bg-term/40" />
       <div className="flex flex-1 flex-col p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -73,6 +80,14 @@ function Card({ project: p }: { project: Project }) {
             className="mt-4 inline-flex items-center gap-1.5 text-[12px] text-term/80 transition-colors hover:text-term"
           >
             read the note <span aria-hidden>→</span>
+          </Link>
+        )}
+        {p.teaser && (
+          <Link
+            href={p.teaser}
+            className="relative z-20 mt-4 inline-flex items-center gap-1.5 text-[12px] text-term/80 transition-colors hover:text-term"
+          >
+            private · contact for specifics <span aria-hidden>→</span>
           </Link>
         )}
       </div>
